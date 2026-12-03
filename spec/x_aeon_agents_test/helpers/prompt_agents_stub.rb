@@ -9,7 +9,7 @@ module XAeonAgentsTest
       # subclasses use the stubbed initialize/run while preserving their full
       # mixin chain.
       #
-      # @param stub_handler [#call(agent, *args, **kwargs) -> Hash{Symbol => Object}, nil] Optional proc that receives the agent
+      # @param stub_handler [#call, nil] Optional proc that receives the agent
       #   instance as the first argument followed by the +run+ args/kwargs.
       #   The return value becomes the return value of the stubbed +run+ (the mocked output artifacts).
       #   Defaults to a proc that sets a default message in conversation (when the agent has one) and returns no artifact.

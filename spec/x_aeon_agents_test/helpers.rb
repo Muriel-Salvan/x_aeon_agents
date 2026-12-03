@@ -23,12 +23,12 @@ module XAeonAgentsTest
     # Stub a command that can be run through run_cmd.
     #
     # @param command [String, Regexp] The string to be stubbed, or Regexp for a matching command.
-    # @param stdout [String, #call(command) -> String] Command's stdout,
-    #   or the code that receives the command that was invoked and should return it.
-    # @param stderr [String, #call(command) -> String] Command's stderr,
-    #   or the code that receives the command that was invoked and should return it.
-    # @param exit_status [Integer, #call(command) -> Integer] Command's exit status,
-    #   or the code that receives the command that was invoked and should return it.
+    # @param stdout [String, #call] Command's stdout,
+    #   or the code that receives the command that was invoked and should return the stdout to use for it.
+    # @param stderr [String, #call] Command's stderr,
+    #   or the code that receives the command that was invoked and should return the stderr to use for it.
+    # @param exit_status [Integer, #call] Command's exit status,
+    #   or the code that receives the command that was invoked and should return the exit status to use for it.
     def stub_command(command, stdout: '', stderr: '', exit_status: 0)
       # Only add the fall-through-to-original default stub once. RSpec prepends
       # new stubs to the front of the list, so a second `and_call_original`
