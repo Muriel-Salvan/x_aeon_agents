@@ -8,6 +8,8 @@ module XAeonAgentsTest
       #
       # @param pull_requests [Array<Hash{Symbol => Object}>] List of Pull Request descriptions.
       #   Each hash can contain properties that are defined by `mock_pull_request` (see #mock_pull_request).
+      # @param issues [Array<Hash{Symbol => Object}>] List of Github issue descriptions.
+      #   Each hash can contain properties that are defined by `mock_github_issue` (see #mock_github_issue).
       def mock_github(pull_requests: [], issues: [])
         @github_double ||= instance_double(Octokit::Client)
         allow(Octokit::Client).to receive(:new).and_return(github_double)

@@ -425,8 +425,7 @@ module XAeonAgents
     no_commands do
       # Initializes the CLI and applies global configuration from the optional
       # .x_aeon_agents.rb config file, then from explicit command-line options.
-      #
-      # @param args [Array<Object>] Arguments forwarded to Thor's constructor
+      # All arguments given to the constructor are forwarded as is to Thor's constructor.
       def initialize(*)
         super
         Config.load

@@ -17,7 +17,7 @@ module XAeonAgentsTest
         # @return [Array<Hash>] Collector for captured Agent.new calls
         attr_accessor :new_calls
 
-        # @return [#call(agent, *args, **kwargs) -> Hash{Symbol => Object}, nil] Optional custom handler called by
+        # @return [#call, nil] Optional custom handler called by
         #   the stubbed +run+ method (see Helpers::PromptAgentsStub#stub_agent_run).
         attr_accessor :stub_handler
 

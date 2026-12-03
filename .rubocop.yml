@@ -1,4 +1,6 @@
-plugins: rubocop-rspec
+plugins:
+  - rubocop-rspec
+  - rubocop-yard
 
 AllCops:
   NewCops: enable
