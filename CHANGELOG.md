@@ -1,3 +1,15 @@
+# [v2.9.2](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.9.1...v2.9.2) (2026-12-03 18:43:21)
+
+## Global changes
+### Patches
+
+* [chore(lint): add rubocop-yard and fix YARD doc annotations](https://github.com/Muriel-Salvan/x_aeon_agents/commit/0b081fa35e7e1aabbb6b738721d121878ed8e2a3)
+
+## Changes for lint
+### Patches
+
+* [chore(lint): add rubocop-yard and fix YARD doc annotations](https://github.com/Muriel-Salvan/x_aeon_agents/commit/0b081fa35e7e1aabbb6b738721d121878ed8e2a3)
+
 # [v2.9.1](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.9.0...v2.9.1) (2026-11-23 17:53:56)
 
 ## Global changes
