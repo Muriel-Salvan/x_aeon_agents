@@ -125,6 +125,11 @@ Typical kwargs keys (as used by the agent frameworks):
 - `configure_global` — Proc given the Cline global settings to tweak. Whatever it configures, the Cline
   tools that X-Aeon agents don't use (agent spawning and team management tools) are always disabled, as
   is `ask_question` when `interactive` is off; lists are merged without duplicates.
+- `trusted_workspaces` — Array of workspace directories to trust in the agent's dedicated, ephemeral
+  Cline config. Defaults to the current workspace (`[Dir.pwd]`), so the Cline CLI never blocks on its
+  interactive workspace trust prompt. List directories here to replace the default (e.g. an external
+  `data_dir`), or set `[]` to restore Cline's prompt. Directories are expanded and deduplicated; this
+  never alters the user's global Cline trusted workspaces.
 
 ```ruby
 configure_agent(:PlanGeneratorAgent) do |agent_config|

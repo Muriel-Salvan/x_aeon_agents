@@ -87,6 +87,10 @@ Every agent class `prepend`s [`AgentDefaults`](../lib/x_aeon_agents/agent_defaul
 - **Tool restriction** — it disables the Cline tools that X-Aeon agents don't use (agent spawning and team
   management), and `ask_question` in non-interactive mode, merging them without duplicates with whatever
   `configure_global` adds.
+- **Workspace trust** — Cline agents trust the current workspace by default (`trusted_workspaces`
+  defaults to `[Dir.pwd]` in `composable_agents`) inside their dedicated, ephemeral Cline config, so the
+  CLI never blocks on its interactive workspace trust prompt. `configure_agent` can override
+  `trusted_workspaces`, e.g. to trust an external `data_dir`.
 - **Contracts and resume** — it enforces input/output artifact contracts and adds resume support (the
   `ArtifactContract` and `Resumable` mixins).
 - **Session directory** — each agent gets a per-session directory under `Config.data_dir/sessions/<id>`,
