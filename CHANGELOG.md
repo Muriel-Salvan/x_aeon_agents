@@ -1,3 +1,9 @@
+# [v2.10.0](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.9.2...v2.10.0) (2026-12-28 14:59:10)
+
+### Features
+
+* [feat: trust workspaces by default in Cline agent config](https://github.com/Muriel-Salvan/x_aeon_agents/commit/76a4209d219656987b557bd461a44bb28eada5f4)
+
 # [v2.9.2](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.9.1...v2.9.2) (2026-12-03 18:43:21)
 
 ## Global changes
