@@ -1,4 +1,7 @@
-setup_project { system 'bundle install' }
+setup_project do
+  system 'npm install node-pty'
+  system 'bundle install'
+end
 
 # Don't use documentation format so that agents see errors easily in their prompt.
 test_project_cmd 'bundle exec rspec'

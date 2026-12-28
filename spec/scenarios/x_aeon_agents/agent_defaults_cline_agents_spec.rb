@@ -56,6 +56,16 @@ describe XAeonAgents::AgentDefaults do
       )
     end
 
+    it 'lets the config DSL trust workspaces' do
+      XAeonAgents::ConfigDsl.new.evaluate <<~CONFIG
+        configure_agent(:TestClineAgent) do
+          { trusted_workspaces: ['/some/extra/workspace'] }
+        end
+      CONFIG
+
+      expect(XAeonAgentsTest::Agents::TestClineAgent.new.received_kwargs[:trusted_workspaces]).to eq ['/some/extra/workspace']
+    end
+
     it 'gives each agent run its own artifacts directory' do
       agent = XAeonAgentsTest::Agents::TestClineAgent.new(session_id: 'test-session')
       expect(agent.artifacts_directory).to eq(
