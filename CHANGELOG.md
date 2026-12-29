@@ -1,3 +1,15 @@
+# [v2.10.3](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.2...v2.10.3) (2026-12-29 23:46:58)
+
+## Global changes
+### Patches
+
+* [fix(start-task): skip remote push when no GitHub remote exists](https://github.com/Muriel-Salvan/x_aeon_agents/commit/6bcd0b6be755bba7054c622f70c1e613f6e259c0)
+
+## Changes for start-task
+### Patches
+
+* [fix(start-task): skip remote push when no GitHub remote exists](https://github.com/Muriel-Salvan/x_aeon_agents/commit/6bcd0b6be755bba7054c622f70c1e613f6e259c0)
+
 # [v2.10.2](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.1...v2.10.2) (2026-12-29 19:47:37)
 
 ## Global changes
