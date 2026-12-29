@@ -523,4 +523,98 @@ describe XAeonAgents::Agents::TaskStarterAgent do
       end
     end
   end
+
+  describe 'when the repository has no Github remote' do
+    it 'creates the worktree and skips pushing the branch' do
+      branch_name = 'feature/no-github-remote'
+      worktree_dir = ".worktrees/#{branch_name.tr('/', '_')}"
+      with_git_workspace(
+        files: { 'test.txt' => "original\n" }
+      ) do
+        main_git = Git.open(Dir.pwd)
+        main_sha = main_git.gcommit('HEAD').sha
+        main_branch = main_git.current_branch
+
+        mock_git_push
+
+        described_class.new(session_id: nil).run(branch_name: branch_name)
+
+        # The git worktree is initialized properly
+        expect(Dir).to exist(worktree_dir)
+        expect(File).to exist(File.join(worktree_dir, '.git'))
+        expect(Git.open(worktree_dir).current_branch).to eq branch_name
+
+        # A new branch has been created
+        expect(Git.open(Dir.pwd).branches.map(&:name)).to include(branch_name)
+
+        # Nothing has been pushed as there is no Github remote to push to
+        expect(git_pushes).to be_empty
+
+        # The user is warned that the branch was not pushed
+        expect(captured_stdout).to include("No Github remote found in this repository: branch #{branch_name} will not be pushed")
+
+        # The main repo (not worktree) is still on the main branch with the same SHA
+        expect(Git.open(Dir.pwd).current_branch).to eq main_branch
+        expect(Git.open(Dir.pwd).gcommit('HEAD').sha).to eq main_sha
+      end
+    end
+
+    it 'still executes the on_open_worktree callback' do
+      branch_name = 'feature/no-remote-callback'
+      worktree_dir = ".worktrees/#{branch_name.tr('/', '_')}"
+      with_git_workspace(
+        files: { 'test.txt' => "original\n" }
+      ) do
+        File.write('.x_aeon_agents.rb', <<~CONFIG)
+          on_open_worktree do |dir|
+            XAeonAgents::Helpers.run_cmd "echo opened \#{dir}"
+          end
+        CONFIG
+        # Load the config file, like the CLI does before running the agent
+        XAeonAgents::Config.load
+
+        mock_git_push
+        opened_dirs = []
+        stub_command(
+          /echo/,
+          stdout: proc do |cmd|
+            opened_dirs << cmd
+            ''
+          end
+        )
+
+        described_class.new(session_id: nil).run(branch_name: branch_name)
+
+        # The callback has been executed exactly once, with the worktree directory as parameter
+        expect(opened_dirs).to eq ["echo opened #{worktree_dir}"]
+
+        # Nothing has been pushed
+        expect(git_pushes).to be_empty
+
+        # The worktree has been created as usual
+        expect(Dir).to exist(worktree_dir)
+        expect(Git.open(worktree_dir).current_branch).to eq branch_name
+      end
+    end
+
+    it 'skips the push when the remotes are not on Github' do
+      branch_name = 'feature/non-github-remote'
+      worktree_dir = ".worktrees/#{branch_name.tr('/', '_')}"
+      with_git_workspace(
+        files: { 'test.txt' => "original\n" },
+        remotes: { 'origin' => 'git@gitlab.com:owner/repo.git' }
+      ) do
+        mock_git_push
+
+        described_class.new(session_id: nil).run(branch_name: branch_name)
+
+        # The worktree has been created as usual
+        expect(Dir).to exist(worktree_dir)
+        expect(Git.open(worktree_dir).current_branch).to eq branch_name
+
+        # Nothing has been pushed on the non-Github remote
+        expect(git_pushes).to be_empty
+      end
+    end
+  end
 end

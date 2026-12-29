@@ -74,13 +74,21 @@ module XAeonAgents
             setup_fresh_worktree(dir)
           end
         end
-        task(:push_branch, name: 'Push branch', intent: "Push branch #{branch_name} on repo #{Helpers.github_remote.name}") do
-          # Push to remote if branch doesn't exist there yet
-          # TODO: Use ruby-git when the --set-upstream option will be supported by its push method
-          # (ruby-git 4.x validates push options against PUSH_OPTION_MAP, which does not include
-          # set_upstream, so we fall back to a raw git command that both pushes and sets the
-          # upstream tracking in a single atomic operation.)
-          Helpers.run_cmd("git push --set-upstream #{Helpers.github_remote.name} #{branch_name}")
+        # Push the branch to the Github remote, if the repository has one
+        github_remote = Helpers.github_remote
+        if github_remote.nil?
+          # Repositories without any Github remote (local-only repositories, or repositories hosted on
+          # another platform) are not pushed: a warning is logged and the flow continues normally
+          logger.warn "No Github remote found in this repository: branch #{branch_name} will not be pushed"
+        else
+          task(:push_branch, name: 'Push branch', intent: "Push branch #{branch_name} on repo #{github_remote.name}") do
+            # Push to remote if branch doesn't exist there yet
+            # TODO: Use ruby-git when the --set-upstream option will be supported by its push method
+            # (ruby-git 4.x validates push options against PUSH_OPTION_MAP, which does not include
+            # set_upstream, so we fall back to a raw git command that both pushes and sets the
+            # upstream tracking in a single atomic operation.)
+            Helpers.run_cmd("git push --set-upstream #{github_remote.name} #{branch_name}")
+          end
         end
         # Execute the configured callback notifying that a new worktree has been opened
         open_worktree(dir)

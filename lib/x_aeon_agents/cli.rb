@@ -381,7 +381,9 @@ module XAeonAgents
     long_desc <<~LONGDESC
       Interactive command that prompts for a branch name, creates the branch
       (if it does not exist), sets up a git worktree in .worktrees/ and pushes
-      the branch upstream.
+      the branch upstream on the Github remote, when the repository has one. In
+      repositories without any Github remote, the push is skipped (a warning is
+      logged) and the worktree is still created.
 
       When the config file defines project setup steps with the setup_project
       method, they are executed in the worktree right after its creation
@@ -389,8 +391,10 @@ module XAeonAgents
 
       When the config file defines a callback with the on_open_worktree method,
       it is executed every time a worktree is opened (freshly created or already
-      existing), after the branch has been pushed. It is given the worktree's
-      directory as parameter. If it is not defined, nothing is executed.
+      existing), after the branch has been pushed (or right after the worktree
+      setup when the repository has no Github remote). It is given the
+      worktree's directory as parameter. If it is not defined, nothing is
+      executed.
 
       The --branch option gives the branch name directly, so the command is
       not interactive anymore (no prompt to STDIN).
