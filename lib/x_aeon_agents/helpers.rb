@@ -1,8 +1,8 @@
 require 'fileutils'
 require 'git'
-require 'launchy'
 require 'octokit'
 require 'open3'
+require 'rbconfig'
 
 module XAeonAgents
   # Various helpers and utilities that are used internally
@@ -212,6 +212,21 @@ module XAeonAgents
         EO_CONSTRAINT
       end
 
+      # Open a file with the application associated to it on the current platform
+      #
+      # @param path [String] Path of the file to open
+      # @return [Thread] Thread monitoring the application that has been launched
+      def open_file(path)
+        cmd =
+          case RbConfig::CONFIG['host_os']
+          when /mswin|mingw|cygwin/ then 'explorer.exe'
+          when /darwin/ then 'open'
+          else 'xdg-open'
+          end
+        Config.logger.debug "Open file #{path} with `#{cmd}'"
+        Process.detach(Process.spawn(cmd, path))
+      end
+
       # Allow user to review and edit content before using it
       #
       # When the interactive mode is disabled (Config.interactive), no review file
@@ -243,7 +258,7 @@ module XAeonAgents
         FileUtils.mkdir_p File.dirname(content_file)
         File.write(content_file, content)
         begin
-          Launchy.open(content_file)
+          open_file(content_file)
           Config.logger << ''
           Config.logger << <<~EO_STDOUT
             Review the following content: #{description}.

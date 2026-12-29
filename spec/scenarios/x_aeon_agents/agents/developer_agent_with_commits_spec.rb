@@ -36,7 +36,7 @@ describe XAeonAgents::Agents::DeveloperAgent do
             end
           }
         )
-        # Stub Launchy.open and $stdin.gets to avoid interactive prompts during plan review
+        # Stub the review file opening and $stdin.gets to avoid interactive prompts during plan review
         stub_review_content
       end
 
@@ -103,7 +103,7 @@ describe XAeonAgents::Agents::DeveloperAgent do
 
     context 'when tests fail twice before passing' do
       before do
-        # Stub Launchy.open and $stdin.gets to avoid interactive prompts during plan review
+        # Stub the review file opening and $stdin.gets to avoid interactive prompts during plan review
         stub_review_content
         # A revision counter increments on each call and is embedded in both the
         # file content and the plan_modifications so that each call produces a unique diff.
@@ -247,7 +247,7 @@ describe XAeonAgents::Agents::DeveloperAgent do
             end
           }
         )
-        # Stub Launchy.open and $stdin.gets to avoid interactive prompts during plan review
+        # Stub the review file opening and $stdin.gets to avoid interactive prompts during plan review
         stub_review_content
         # The test suite regenerates a tracked file (as a snapshot would), so that the final tester
         # commit - which stages everything - has something to commit even though no fix was needed.

@@ -28,7 +28,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'git', '~> 5.4'
   spec.add_dependency 'human_number', '~> 0.1'
   spec.add_dependency 'json', '~> 3.2'
-  spec.add_dependency 'launchy', '~> 3.1'
   spec.add_dependency 'octokit', '~> 10.0'
   spec.add_dependency 'pastel', '~> 0.8'
   spec.add_dependency 'ruby_llm', '~> 2.0'
