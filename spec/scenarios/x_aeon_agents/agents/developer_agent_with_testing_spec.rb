@@ -3,7 +3,7 @@ describe XAeonAgents::Agents::DeveloperAgent do
     before do
       # Isolate the configuration loading from any real user configuration file
       allow(Dir).to receive(:home).and_return(temp_dir('home'))
-      # Stub Launchy.open and $stdin.gets to avoid interactive prompts during plan review
+      # Stub the review file opening and $stdin.gets to avoid interactive prompts during plan review
       stub_review_content
       # Override the default stub to return plan_modifications from TesterAgent
       stub_agent_run(

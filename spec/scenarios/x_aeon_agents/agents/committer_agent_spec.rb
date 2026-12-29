@@ -22,7 +22,7 @@ describe XAeonAgents::Agents::CommitterAgent do
         end
       }
     )
-    # Stub Launchy.open and $stdin.gets to avoid interactive prompts during tests
+    # Stub the review file opening and $stdin.gets to avoid interactive prompts during tests
     stub_review_content
   end
 

@@ -161,8 +161,8 @@ Model selection is per agent class, through `configure_agent` — see [configura
 
 - real-time command execution (`run_cmd`) with an expected exit status;
 - cached Git and GitHub (Octokit) clients, and diff extraction (`git_diff_cached`, `artifact_files_diffs`);
-- interactive content review: a generated artifact is opened in a temporary file via Launchy so a human
-  can approve or edit it before the workflow continues.
+- interactive content review: a generated artifact is opened in a temporary file with the application
+  associated to it on the current platform so a human can approve or edit it before the workflow continues.
 
 ## Configuration
 
