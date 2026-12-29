@@ -223,8 +223,10 @@ module XAeonAgents
           when /darwin/ then 'open'
           else 'xdg-open'
           end
-        Config.logger.debug "Open file #{path} with `#{cmd}'"
-        Process.detach(Process.spawn(cmd, path))
+        # Use a native absolute path: explorer.exe reads forward slashes as switches and does not resolve relative segments
+        native_path = File.expand_path(path).tr('/', File::ALT_SEPARATOR || '/')
+        Config.logger.debug "Open file #{native_path} with `#{cmd}'"
+        Process.detach(Process.spawn(cmd, native_path))
       end
 
       # Allow user to review and edit content before using it
