@@ -1,3 +1,15 @@
+# [v2.10.2](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.1...v2.10.2) (2026-12-29 19:47:37)
+
+## Global changes
+### Patches
+
+* [fix(helpers): use native absolute path when opening files on Windows](https://github.com/Muriel-Salvan/x_aeon_agents/commit/83194af65cc4d5bc1fcf287cbb9512b5a62b72e1)
+
+## Changes for helpers
+### Patches
+
+* [fix(helpers): use native absolute path when opening files on Windows](https://github.com/Muriel-Salvan/x_aeon_agents/commit/83194af65cc4d5bc1fcf287cbb9512b5a62b72e1)
+
 # [v2.10.1](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.0...v2.10.1) (2026-12-29 18:11:11)
 
 ### Patches
