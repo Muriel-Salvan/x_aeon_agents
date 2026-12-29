@@ -63,9 +63,9 @@ module XAeonAgents
 
     # Define the callback to execute when a worktree has been opened by the start-task command.
     # The given block is stored and evaluated every time a worktree is opened (freshly created
-    # or already existing), after the branch has been pushed to the remote. It is given the
-    # worktree's directory as parameter. If this method is not used in the config, nothing is
-    # executed when a worktree is opened.
+    # or already existing), after the branch has been pushed to the Github remote, when the
+    # repository has one. It is given the worktree's directory as parameter. If this method is
+    # not used in the config, nothing is executed when a worktree is opened.
     #
     # Parameters::
     # * *callback_proc* (Proc): Code executing the callback, given the worktree's directory

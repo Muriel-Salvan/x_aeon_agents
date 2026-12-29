@@ -138,7 +138,7 @@ Every workflow is a `xaa` command, run from inside your repository.
 | `xaa review-comments [pr_number]` | Reads review comments addressed to the agent, fixes the code and replies to each thread |
 | `xaa commit` | Generates a meaningful commit message for staged changes (staging strategy: `all`, `if_empty`, `none`) |
 | `xaa create-pr` | Pushes the branch and opens a Pull Request with an AI-written description |
-| `xaa start-task` | Creates a feature branch and a git worktree, pushes it upstream, and runs your `on_open_worktree` hook |
+| `xaa start-task` | Creates a feature branch and a git worktree, pushes it upstream (when the repository has a GitHub remote), and runs your `on_open_worktree` hook |
 | `xaa interpret-diffs [base]` | Summarizes the working-tree changes and the intent behind them |
 | `xaa generate-readme` | Regenerates a project README from the codebase, section by section |
 | `xaa generate-skills` / `xaa install-skills` | Generates skill files from ERB templates, and installs skills with their dependencies |
@@ -244,7 +244,7 @@ GitHub project**. Read the right-hand columns before the first run.
 | `xaa generate-readme` | Model key | **Rewrites the README file** |
 | `xaa generate-skills` | — | Writes generated skills to the output directory |
 | `xaa install-skills` | Network access | Writes skills into your agent's skill directory |
-| `xaa start-task` | Git push credentials | **Creates a branch and a worktree, pushes upstream** |
+| `xaa start-task` | Git push credentials | **Creates a branch and a worktree, pushes upstream when the repository has a GitHub remote** |
 | `xaa create-pr` | Model key, `GITHUB_TOKEN`, `gh`, git push credentials | **Pushes the branch and opens or updates a Pull Request** |
 | `xaa implement` | Model key (plus GitHub credentials with `--pr-base`) | **Modifies files**, commits with `--commit`, opens a Pull Request with `--pr-base` |
 | `xaa implement-issue` | Model key, `GITHUB_TOKEN`, `gh`, git push credentials | **Modifies files, commits, pushes and opens a Pull Request** |

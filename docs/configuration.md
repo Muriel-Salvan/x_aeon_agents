@@ -98,7 +98,9 @@ test_project_cmd 'bundle exec rspec --format=documentation'
 #### `on_open_worktree { |dir| ... }`
 
 Define a callback executed every time a worktree is opened by `xaa start-task` (freshly created or
-already existing), after the branch has been pushed to the remote. It receives the worktree's directory:
+already existing), after the branch has been pushed to the Github remote. It receives the worktree's
+directory. Repositories that have no Github remote are supported: the push is skipped (a warning is
+logged) and the callback is executed right after the worktree has been set up.
 
 ```ruby
 on_open_worktree { |dir| system "code \"#{dir}\"" }
