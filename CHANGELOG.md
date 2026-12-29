@@ -1,3 +1,9 @@
+# [v2.10.1](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.0...v2.10.1) (2026-12-29 18:11:11)
+
+### Patches
+
+* [refactor(helpers): replace Launchy with native file opener](https://github.com/Muriel-Salvan/x_aeon_agents/commit/ca9b27f13b4d5c1ad3e5c55ca178574f296f69c5)
+
 # [v2.10.0](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.9.2...v2.10.0) (2026-12-28 14:59:10)
 
 ### Features
