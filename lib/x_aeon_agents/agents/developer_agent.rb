@@ -10,7 +10,12 @@ module XAeonAgents
       #
       # @return [Hash{Symbol => Object}] Set of input artifacts description, per artifact name
       def input_artifacts_contracts
-        { requirements: 'The initial requirements that need to be implemented' }
+        {
+          requirements: {
+            description: 'The initial requirements that need to be implemented',
+            optional: true
+          }
+        }
       end
 
       # Constructor
@@ -27,14 +32,15 @@ module XAeonAgents
 
       # Execute the agent to generate some output artifacts based on some input artifacts.
       #
-      # @param requirements [String] Requirements to be implemented
+      # @param requirements [String, nil] Requirements to be implemented, or nil to ask the user to write them
+      #   in a file (requires the interactive mode to be enabled)
       # @return [Hash{Symbol => Object}] Output artifacts content
-      def run(requirements:)
+      def run(requirements: nil)
         super
         # Initial artifacts
         task(:setup_requirements, name: 'Setup requirements', intent: 'Initialize requirements from the current commit') do
           @artifacts.merge!(
-            requirements:,
+            requirements: resolve_requirements(requirements),
             base_sha: Helpers.git.gcommit('HEAD').sha,
             pr_base_ref: @pr_base_ref
           )
@@ -245,6 +251,35 @@ module XAeonAgents
         logger << 'Requirements implemented successfully'
 
         @artifacts
+      end
+
+      private
+
+      # Get the requirements to implement, asking the user to write them in a dedicated file when none are given.
+      #
+      # The requirements are written in an empty temporary file located in the requirements directory of the data
+      # directory, opened with the default application of the platform. Once the user has saved it and hit Enter, the
+      # content of this file is read back and used as the requirements (see Helpers.review_content).
+      #
+      # @param requirements [String, nil] Requirements given to the agent, or nil (or blank) if none
+      # @return [String] The requirements to implement
+      def resolve_requirements(requirements)
+        return requirements unless requirements.nil? || requirements.strip.empty?
+
+        task(:input_requirements, name: 'Input requirements', intent: 'Ask the user to write the requirements in a file') do
+          @artifacts[:requirements] = Helpers.review_content(
+            reviews_dir: "#{Config.data_dir}/requirements",
+            name: 'requirements.md',
+            description: 'Requirements to implement (write them in this file, save it and hit Enter)',
+            editable: true,
+            promptable: false,
+            content: ''
+          ).first
+        end
+        return @artifacts[:requirements] unless @artifacts[:requirements].strip.empty?
+
+        raise 'No requirements to implement: give them as an argument, or write them in the file opened for that ' \
+          'purpose (the interactive mode needs to be enabled for that)'
       end
     end
   end

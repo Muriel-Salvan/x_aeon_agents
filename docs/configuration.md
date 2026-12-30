@@ -57,6 +57,9 @@ accepted as-is, without opening any file nor prompting the user. Defaults to `tr
 interactive false
 ```
 
+When disabled, nothing can be typed interactively: `xaa implement` then requires the requirements to be
+given as an argument (otherwise the command fails).
+
 #### `data_dir(path)`
 
 Set the data directory where X-Aeon Agents stores its data (sessions, temporary files). Defaults to
@@ -65,6 +68,9 @@ Set the data directory where X-Aeon Agents stores its data (sessions, temporary 
 ```ruby
 data_dir '/var/lib/x_aeon_agents'
 ```
+
+Temporary requirements files (see `xaa implement` without argument) are stored in the `requirements`
+sub-directory of this data directory.
 
 #### Secret retrieval blocks
 
