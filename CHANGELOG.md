@@ -1,3 +1,15 @@
+# [v2.11.0](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.3...v2.11.0) (2026-12-30 09:56:53)
+
+## Global changes
+### Patches
+
+* [feat(implement): support interactive requirements entry](https://github.com/Muriel-Salvan/x_aeon_agents/commit/52273845b012ca1e20a79fc3d456dc0dbedf645c)
+
+## Changes for implement
+### Features
+
+* [feat(implement): support interactive requirements entry](https://github.com/Muriel-Salvan/x_aeon_agents/commit/52273845b012ca1e20a79fc3d456dc0dbedf645c)
+
 # [v2.10.3](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.2...v2.10.3) (2026-12-29 23:46:58)
 
 ## Global changes
