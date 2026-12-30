@@ -265,10 +265,18 @@ module XAeonAgents
     # implement: Implement arbitrary requirements
     # --------------------------------------------------------------------------- #
 
-    desc 'implement REQUIREMENTS', 'Implement given requirements with AI'
+    desc 'implement [REQUIREMENTS]', 'Implement given requirements with AI'
     long_desc <<~LONGDESC
       Pass free-form requirements to the Developer agent, which will analyze
       the codebase and produce the requested changes.
+
+      When REQUIREMENTS is omitted, an empty requirements file is created in
+      the "requirements" directory of the data directory (see the data_dir
+      configuration option) and opened with the default application of your
+      platform, so that you can write the requirements in it. Once saved and
+      confirmed with Enter, the content of this file is read back and used as
+      the requirements. This requires the interactive mode to be enabled (it is
+      by default).
 
       The --pr-base option gives the base ref of the Pull Request to create:
       omit the option to not create any Pull Request.
@@ -277,14 +285,17 @@ module XAeonAgents
 
         $   xaa implement "Add authentication middleware"
 
+        $   xaa implement
+
         $   xaa implement "Refactor the database layer" --commit --pr-base main --session-id my-session
     LONGDESC
     option :commit, type: :boolean, default: false, desc: 'Commit files at every step'
     option :pr_base, type: :string, default: nil, desc: 'Base git ref of the GitHub Pull Request to create (omit for no Pull Request)'
     # Implements arbitrary requirements using AI.
     #
-    # @param requirements [String] Free-form requirements describing the desired changes
-    def implement(requirements)
+    # @param requirements [String, nil] Free-form requirements describing the desired changes,
+    #   or nil to have the user write them in an opened file
+    def implement(requirements = nil)
       Agents::DeveloperAgent.new(
         commit: options[:commit],
         pr_base_ref: options[:pr_base],

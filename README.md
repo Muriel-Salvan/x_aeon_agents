@@ -134,7 +134,7 @@ Every workflow is a `xaa` command, run from inside your repository.
 | Workflow | What it accomplishes |
 | --- | --- |
 | `xaa implement-issue <number>` | Reads a GitHub issue and its comments, implements it, commits and opens a Pull Request |
-| `xaa implement "<requirements>"` | Implements free-form requirements through planning, coding and testing; optionally commits and opens a Pull Request |
+| `xaa implement [<requirements>]` | Implements free-form requirements through planning, coding and testing; optionally commits and opens a Pull Request. When `<requirements>` is omitted, an empty file is opened for you to write them (interactive mode) |
 | `xaa review-comments [pr_number]` | Reads review comments addressed to the agent, fixes the code and replies to each thread |
 | `xaa commit` | Generates a meaningful commit message for staged changes (staging strategy: `all`, `if_empty`, `none`) |
 | `xaa create-pr` | Pushes the branch and opens a Pull Request with an AI-written description |
@@ -157,7 +157,8 @@ Every workflow is a `xaa` command, run from inside your repository.
 - 📚 **Reusable skills** — agent instructions as Markdown, generated from ERB templates when you need them
   DRY.
 - 👀 **Human in the loop** — generated content (commit messages, plans, PR descriptions) can be opened for
-  review before the workflow continues, or auto-accepted with `--no-interactive`.
+  review before the workflow continues, or auto-accepted with `--no-interactive`. `xaa implement` without
+  argument lets you write the requirements in an opened file.
 - 🧱 **Bounded runs** — timeouts, retry budgets and tool restrictions are defaults, not afterthoughts.
 - 🪝 **Project hooks** — `setup_project`, `test_project_cmd` and `on_open_worktree` let worktrees, tests and
   editors follow your project conventions.
@@ -246,7 +247,7 @@ GitHub project**. Read the right-hand columns before the first run.
 | `xaa install-skills` | Network access | Writes skills into your agent's skill directory |
 | `xaa start-task` | Git push credentials | **Creates a branch and a worktree, pushes upstream when the repository has a GitHub remote** |
 | `xaa create-pr` | Model key, `GITHUB_TOKEN`, `gh`, git push credentials | **Pushes the branch and opens or updates a Pull Request** |
-| `xaa implement` | Model key (plus GitHub credentials with `--pr-base`) | **Modifies files**, commits with `--commit`, opens a Pull Request with `--pr-base` |
+| `xaa implement` | Model key (plus GitHub credentials with `--pr-base`) | **Modifies files**, commits with `--commit`, opens a Pull Request with `--pr-base`, opens a requirements file when no requirements are given |
 | `xaa implement-issue` | Model key, `GITHUB_TOKEN`, `gh`, git push credentials | **Modifies files, commits, pushes and opens a Pull Request** |
 | `xaa review-comments` | Model key, `GITHUB_TOKEN`, `gh`, git push credentials | **Modifies files, commits, pushes and replies to review threads** |
 

@@ -50,4 +50,16 @@ describe XAeonAgents::Cli, '#implement' do
       session_id: 'my-session'
     )
   end
+
+  it 'asks the agent to get the requirements from the user when none is given' do
+    run_cli 'implement'
+    expect(find_new_calls_for(XAeonAgents::Agents::DeveloperAgent)[:kwargs]).to eq(
+      commit: false,
+      pr_base_ref: nil,
+      session_id: nil
+    )
+    expect(find_run_calls_for(XAeonAgents::Agents::DeveloperAgent)[:kwargs]).to eq(
+      requirements: nil
+    )
+  end
 end
