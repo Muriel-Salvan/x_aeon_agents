@@ -1,3 +1,15 @@
+# [v2.11.1](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.11.0...v2.11.1) (2027-01-02 15:18:26)
+
+## Global changes
+### Patches
+
+* [chore(deps): bump composable_agents to ~> 4.0](https://github.com/Muriel-Salvan/x_aeon_agents/commit/6f32280be3f4a8b7ed1f69548d685262161a36a5)
+
+## Changes for deps
+### Patches
+
+* [chore(deps): bump composable_agents to ~> 4.0](https://github.com/Muriel-Salvan/x_aeon_agents/commit/6f32280be3f4a8b7ed1f69548d685262161a36a5)
+
 # [v2.11.0](https://github.com/Muriel-Salvan/x_aeon_agents/compare/v2.10.3...v2.11.0) (2026-12-30 09:56:53)
 
 ## Global changes
