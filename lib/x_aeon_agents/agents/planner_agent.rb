@@ -45,7 +45,7 @@ module XAeonAgents
               "`#{plan_generator_agent.artifact_ref(:plan)}`"
           ]
         }
-        loop.with_index do |plan_idx|
+        0.step do |plan_idx|
           task(plan_generator_agent, intent: "Generate an implementation plan (pass ##{plan_idx})", user_instructions:)
           @artifacts[:plan].strip!
           task(:review_plan, name: 'Review plan', intent: 'Ask the user to review the implementation plan') do
